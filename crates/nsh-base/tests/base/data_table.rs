@@ -3596,7 +3596,7 @@ fn tab_leaves_a_table_whose_rows_alone_select() {
     app.wait_for("Row Some(1) next true").unwrap();
 }
 
-/// A table with a sortable column, the sort written under it.
+/// A table with two sortable columns, the sort written under it.
 #[component]
 fn KeySort() -> impl IntoElement {
     let rows = DataTableRows::new(2)
@@ -3606,11 +3606,14 @@ fn KeySort() -> impl IntoElement {
     let sort = signal(None::<DataTableSort>);
     let mut symbol = column("symbol");
     symbol.sortable = true;
+    let mut last = column("last");
+    last.title = Some("Last price".into());
+    last.sortable = true;
     view()
         .child(
             data_table()
                 .h(px(120.0))
-                .columns(vec![symbol, column("last")])
+                .columns(vec![symbol, last])
                 .data(rows)
                 .sort(move || sort.get())
                 .on_sort_change(move |s: &Option<DataTableSort>| {
@@ -3622,6 +3625,39 @@ fn KeySort() -> impl IntoElement {
                 }),
         )
         .child(text(move || format!("Sorted {}", sorted.get())))
+}
+
+#[test]
+fn sort_buttons_expose_their_title_and_current_sort() {
+    let mut app = desktop(EngineConfig::new(nsh_testing::windowed_root::<KeySort>()));
+    let check = |app: &Headless, symbol: &str, last: &str| {
+        for (id, title, value) in [
+            ("id:sort:symbol", "symbol", symbol),
+            ("id:sort:last", "Last price", last),
+        ] {
+            let button = app.screen().accessibility(Some(id)).unwrap().unwrap();
+            assert_eq!(button.role, Some(AccessibilityRole::Button));
+            assert_eq!(button.name, title);
+            assert_eq!(button.value.as_deref(), Some(value));
+        }
+    };
+    check(&app, "Unsorted", "Unsorted");
+    app.press("text:Last price").unwrap();
+    app.press_key("enter").unwrap();
+    app.wait_for("Sorted last Ascending").unwrap();
+    check(&app, "Unsorted", "Ascending");
+    app.press_key("space").unwrap();
+    app.wait_for("Sorted last Descending").unwrap();
+    check(&app, "Unsorted", "Descending");
+    app.press("text:symbol").unwrap();
+    app.press_key("enter").unwrap();
+    app.wait_for("Sorted symbol Ascending").unwrap();
+    check(&app, "Ascending", "Unsorted");
+    app.set_environment("locale", |env| {
+        env.locale = nsh_core::platform::Locale::parse("zh-CN").unwrap();
+    })
+    .unwrap();
+    check(&app, "升序", "未排序");
 }
 
 #[test]

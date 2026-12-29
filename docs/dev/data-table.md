@@ -274,9 +274,9 @@ methods the ref's. Deliberate differences:
   every range change, for the delegate to guard).
 - One `onSelectionChange` with `{ selection }`, a `{ row?, column? }` or `null`, replaces `SelectRow` / `SelectColumn` / `SelectCell` /
   `ClearSelection`; the arrow keys skip columns that do not select (gpui-component's land on them).
-- No strings and no fixed look: the empty and loading slots are the app's, and every part (the sort button
-  among them) takes the app's classes for its appearance (gpui-component draws an inbox icon, a skeleton
-  and a translated "Sort by" label).
+- The app supplies the empty and loading slots and styles every part. Each sort button takes its
+  accessible name from the column title and its localized accessibility value from the same
+  per-column sort direction as its indicator. The table remains a single Tab stop.
 - `onRowPress` and `onColumnPress` are where an app keeps its own selection of several rows, cells or columns.
   With `selectOnModifierPress` false, a press with Shift or the secondary modifier leaves the table's selection,
   on a row, a cell or a title. `cellClasses` paints one cell by its data row and column index, after the part's

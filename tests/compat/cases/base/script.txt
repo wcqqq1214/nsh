@@ -5416,15 +5416,21 @@ expect Column: 0 1
 # A sortable column's sort button reports the next sort, which the app
 # sets (`sort`): from it, the next press goes on to descending, then
 # clears it.
+prop id:sort:name accessibilityLabel Name
+prop id:sort:name accessibilityValue text=Unsorted
 tap id:sort:name
 expect Sorted: name ascending
+prop id:sort:name accessibilityValue text=Ascending
 tap id:sort:name
 expect Sorted: name descending
+prop id:sort:name accessibilityValue text=Descending
 tap id:sort:name
 expect Sorted: cleared
+prop id:sort:name accessibilityValue text=Unsorted
 # Same definition indexes, new keys: the title and sort button move together.
 tap id:swap-columns
 absent Name
+prop id:sort:name accessibilityLabel Fruit
 tap text:Fruit
 expect Column: 1 1
 tap id:sort:name

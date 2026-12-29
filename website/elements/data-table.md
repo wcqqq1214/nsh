@@ -327,6 +327,9 @@ ascending, descending and unsorted again, with `onSortChange({ sort })` (`null` 
 not reorder the rows: the app sorts its data, or asks its server for rows in the new order, and sets `sort` so the
 title shows it. Because the app owns the order, sorting works the same over a million rows the app never holds.
 
+Screen readers announce the sort button by the column title (or its key if the title is omitted).
+The button’s value gives the column’s current sort order, either unsorted, ascending or descending.
+
 ```tsx
 <DataTable
   columns={columns}

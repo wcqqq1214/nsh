@@ -24,12 +24,14 @@
 use std::{
     cell::{Cell, RefCell},
     rc::Rc,
+    sync::LazyLock,
     time::Duration,
 };
 
 use nsh_core::{
-    TouchEvent, TouchPhase,
+    AccessibilityValue, TouchEvent, TouchPhase,
     element::{EventKind, EventPayload, Style, os},
+    i18n::Translations,
     platform::Os,
     prelude::*,
 };
@@ -2393,6 +2395,8 @@ fn sort_button(
             .items_center()
             .justify_center()
             .role(AccessibilityRole::Button)
+            .label(dt.title(def))
+            .accessibility_value(move || Some(sort_value(sorted.get())))
             .test_id(&id)
             .focusable(false)
             .on_press(move || dt.sort_next(def))
@@ -2400,6 +2404,30 @@ fn sort_button(
         props,
         DataTablePart::SortIndicator,
     )
+}
+
+fn sort_value(direction: Option<DataTableSortDirection>) -> AccessibilityValue {
+    static TEXTS: LazyLock<Translations> = LazyLock::new(|| {
+        Translations::from_json(include_str!("sort.json"))
+            .expect("the built-in sort translations are valid")
+    });
+    let key = match direction {
+        None => "Unsorted",
+        Some(DataTableSortDirection::Ascending) => "Ascending",
+        Some(DataTableSortDirection::Descending) => "Descending",
+    };
+    let app = global::<Translations>().get();
+    let language = if app.locales().is_empty() {
+        locale()
+    } else {
+        app.pick(locale_settings().languages.iter())
+            .or_else(|| app.pick([locale()]))
+            .unwrap_or_default()
+    };
+    AccessibilityValue {
+        text: TEXTS.lookup(language.as_str(), key).map(Into::into),
+        ..AccessibilityValue::default()
+    }
 }
 
 /// The original pair of Lucide chevrons. Paint follows the app's inherited

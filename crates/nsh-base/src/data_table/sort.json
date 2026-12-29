@@ -1,0 +1,12 @@
+{
+  "en": { "Unsorted": "Unsorted", "Ascending": "Ascending", "Descending": "Descending" },
+  "zh": { "Unsorted": "未排序", "Ascending": "升序", "Descending": "降序" },
+  "ja": { "Unsorted": "並べ替えなし", "Ascending": "昇順", "Descending": "降順" },
+  "ko": { "Unsorted": "정렬 안 함", "Ascending": "오름차순", "Descending": "내림차순" },
+  "es": { "Unsorted": "Sin ordenar", "Ascending": "Ascendente", "Descending": "Descendente" },
+  "fr": { "Unsorted": "Aucun tri", "Ascending": "Ordre croissant", "Descending": "Ordre décroissant" },
+  "de": { "Unsorted": "Unsortiert", "Ascending": "Aufsteigend", "Descending": "Absteigend" },
+  "pt": { "Unsorted": "Sem ordenação", "Ascending": "Crescente", "Descending": "Decrescente" },
+  "ru": { "Unsorted": "Без сортировки", "Ascending": "По возрастанию", "Descending": "По убыванию" },
+  "it": { "Unsorted": "Nessun ordinamento", "Ascending": "Crescente", "Descending": "Decrescente" }
+}
